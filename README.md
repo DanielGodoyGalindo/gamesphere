@@ -106,17 +106,17 @@ GET http://localhost:3000/api/auth/session --> user auth info
 
 - [x] Configure Auth.js
   - [x] Update Review endpoints
-  - [x] Update User endpoints (to-do next)
+  - [x] Update User endpoints
   - [x] Update Library endpoints
-- [ ] User registration
-- [ ] User login
-- [ ] User logout
-- [ ] Protect API endpoints
-- [ ] Associate actions with authenticated users
+- [x] User registration
+- [x] User login
+- [x] User logout
+- [x] Protect API endpoints
+- [x] Associate actions with authenticated users
 
 ### External Games API
 
-- [ ] Choose an external video game API
+- [ ] Choose an external video game API (RAWG)
 - [ ] Search games
 - [ ] Get game details
 - [ ] Get game cover
