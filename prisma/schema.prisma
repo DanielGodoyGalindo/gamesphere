@@ -32,6 +32,7 @@ model User {
 
 model Game {
   id          Int      @id @default(autoincrement())
+  rawgId      Int?     @unique
   title       String
   slug        String   @unique
   description String?

@@ -116,13 +116,14 @@ GET http://localhost:3000/api/auth/session --> user auth info
 
 ### External Games API
 
-- [ ] Choose an external video game API (RAWG)
-- [ ] Search games
-- [ ] Get game details
-- [ ] Get game cover
+- [x] Choose an external video game API (RAWG)
+- [x] Search games
+- [x] Get game details
+- [x] Get game cover
+- [ ] POST endpoint only available for ADMIN users
 - [ ] Get game platforms
 - [ ] Get game genres
-- [ ] Get release dates
+- [x] Get release dates
 
 ### Frontend — V1
 
