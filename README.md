@@ -120,7 +120,7 @@ GET http://localhost:3000/api/auth/session --> user auth info
 - [x] Search games
 - [x] Get game details
 - [x] Get game cover
-- [ ] POST endpoint only available for ADMIN users
+- [x] POST endpoint only available for ADMIN users
 - [ ] Get game platforms
 - [ ] Get game genres
 - [x] Get release dates
