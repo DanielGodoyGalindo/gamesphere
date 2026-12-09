@@ -1,12 +1,20 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { createGameSchema } from "@/schemas/game.schema";
+import { getCurrentUser } from "@/lib/session";
 
 export async function POST(request: Request) {
 
   try {
-    const body = await request.json();
+    // Admin user auth
+    const currentUser = await getCurrentUser();
+    if (!currentUser)
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const user = await prisma.user.findUnique({ where: { id: Number(currentUser.id) }, select: { role: true } });
+    if (!user || user.role !== "ADMIN")
+      return NextResponse.json({ error: "Forbidden: Admin access required" }, { status: 403 });
     // Validate body
+    const body = await request.json();
     const validation = createGameSchema.safeParse(body);
     if (!validation.success)
       return NextResponse.json({ error: validation.error.issues }, { status: 400 });

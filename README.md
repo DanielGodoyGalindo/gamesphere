@@ -34,8 +34,8 @@ C:\PostgreSQL\pgsql\bin\psql.exe -U postgres -d gamesphere
 
 * Authentication / access testing
 ```
-testuser1 --> auth
-testuser2 --> properties and access
+testuser1 --> ADMIN
+testuser2 --> USER
 ```
 
 * Testing / Postman
