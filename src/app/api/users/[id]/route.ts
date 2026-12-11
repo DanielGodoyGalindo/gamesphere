@@ -70,7 +70,7 @@ export async function PATCH(
     if (Object.keys(validation.data).length === 0)
       return NextResponse.json({ error: "At least one field is required" }, { status: 400 });
     // Find user
-    const userFound = await prisma.user.findUnique({ where: { id: userId } });
+    const userFound = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
     if (!userFound)
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     // Update user
@@ -93,7 +93,7 @@ export async function PATCH(
     console.error(e);
     if (typeof e === "object" && e !== null && "code" in e && e.code === "P2002")
       return NextResponse.json({ error: "Username or email already exists" }, { status: 409 });
-    return NextResponse.json({ error: "Internal server error: " }, { status: 500 });
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
 
@@ -111,7 +111,7 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
     const paramsUserId = Number(id)
     if (paramsUserId !== userId)
       return NextResponse.json({ error: "Action not allowed" }, { status: 403 });
-    const userFound = await prisma.user.findUnique({ where: { id: userId } });
+    const userFound = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
     if (!userFound)
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     const deletedUser = await prisma.user.delete({

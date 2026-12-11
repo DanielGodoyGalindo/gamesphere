@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { updateGameSchema } from "@/schemas/game.schema";
+import { requireAdmin } from "@/lib/authorization";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -21,6 +22,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 export async function PATCH(
   request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const authError = await requireAdmin();
+    if (authError) 
+      return authError;
     const { id } = await params;
     const gameId = Number(id)
     // Validate game ID
@@ -61,6 +65,9 @@ export async function PATCH(
 
 export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
+    const authError = await requireAdmin();
+    if (authError) 
+      return authError;
     const { id } = await params;
     const gameID = Number(id)
     if (!Number.isInteger(gameID) || gameID <= 0)
