@@ -1,12 +1,78 @@
-import { prisma } from "@/lib/prisma";
 
-export default async function Home() {
-  const users = await prisma.user.findMany();
+import Link from "next/link";
 
+export default function Home() {
   return (
-    <main>
-      <h1>GameSphere</h1>
-      <p>Usuarios registrados: {users.length}</p>
+    <main className="flex-1">
+
+      {/* Hero section */}
+      <section className="relative overflow-hidden border-b border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950">
+        <div className="mx-auto max-w-7xl px-6 py-24">
+
+          <div className="max-w-2xl">
+            <span className="mb-4 inline-block rounded-full border border-sky-500/30 bg-sky-500/10 px-4 py-1 text-sm font-medium text-sky-400">
+              YOUR GAMING WORLD
+            </span>
+
+            <h1 className="text-5xl font-extrabold tracking-tight text-white md:text-7xl">
+              Discover your next
+              <span className="text-sky-400"> adventure.</span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-400">
+              Explore games, organize your personal library
+              and share your gaming experiences with GameSphere.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/games"
+                className="rounded-lg bg-sky-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-sky-400"
+              >
+                Explore games
+              </Link>
+
+              <Link
+                href="/register"
+                className="rounded-lg border border-slate-700 px-6 py-3 font-semibold text-white transition hover:border-sky-400 hover:text-sky-400"
+              >
+                Join GameSphere
+              </Link>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Featured games placeholder */}
+      <section className="mx-auto max-w-7xl px-6 py-16">
+
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-bold text-white">
+              Featured games
+            </h2>
+            <p className="mt-2 text-slate-400">
+              Discover games worth playing.
+            </p>
+          </div>
+
+          <Link
+            href="/games"
+            className="text-sm font-medium text-sky-400 transition hover:text-sky-300"
+          >
+            View all games →
+          </Link>
+        </div>
+
+        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-10 text-center">
+          <p className="text-slate-400">
+            Your game catalog will appear here.
+          </p>
+        </div>
+
+      </section>
+
     </main>
   );
 }
