@@ -1,12 +1,29 @@
-
+import { prisma } from "@/lib/prisma";
+import GameGrid from "@/components/games/GameGrid";
 import Link from "next/link";
 
-export default function Home() {
+export default async function Home() {
+
+  const games = await prisma.game.findMany({
+    orderBy: { createdAt: "desc", },
+    take: 10,
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      cover: true,
+      releaseDate: true,
+      rating: true,
+    },
+  });
+
+
+
   return (
     <main className="flex-1">
 
       {/* Hero section */}
-      <section className="relative overflow-hidden border-b border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950">
+      <section className="relative overflow-hidden border-b border-slate-800 bg-linear-to-br from-slate-900 via-slate-950 to-sky-950">
         <div className="mx-auto max-w-7xl px-6 py-24">
 
           <div className="max-w-2xl">
@@ -58,18 +75,12 @@ export default function Home() {
           </div>
 
           <Link
-            href="/games"
-            className="text-sm font-medium text-sky-400 transition hover:text-sky-300"
-          >
+            href="/games" className="text-sm font-medium text-sky-400 transition hover:text-sky-300">
             View all games →
           </Link>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-10 text-center">
-          <p className="text-slate-400">
-            Your game catalog will appear here.
-          </p>
-        </div>
+        <GameGrid games={games} />
 
       </section>
 
