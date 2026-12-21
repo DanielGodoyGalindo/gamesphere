@@ -121,17 +121,15 @@ GET http://localhost:3000/api/auth/session --> user auth info
 - [x] Get game details
 - [x] Get game cover
 - [x] POST endpoint only available for ADMIN users
-- [ ] Get game platforms
-- [ ] Get game genres
 - [x] Get release dates
 
 ### Frontend — V1
 
-- [ ] Home page
+- [x] Home page
 - [ ] Game catalog
 - [ ] Game search
 - [ ] Game filters
-- [ ] Game details page
+- [x] Game details page
 - [ ] Register / Login pages
 - [ ] User profile
 - [ ] Personal game library
