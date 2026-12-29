@@ -1,5 +1,6 @@
 
 import GameHero from "@/components/games/GameHero";
+import GameInformation from "@/components/games/GameInformation";
 import { prisma } from "@/lib/prisma";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,9 +17,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
   if (!Number.isInteger(gameId) || gameId <= 0)
     notFound();
 
-  const game = await prisma.game.findUnique({
-    where: { id: gameId }
-  });
+  const game = await prisma.game.findUnique({ where: { id: gameId } });
 
   if (!game)
     notFound();
@@ -26,6 +25,7 @@ export default async function GameDetailPage({ params }: GameDetailPageProps) {
   return (
     <main className="flex-1">
       <GameHero game={game} />
+      <GameInformation game={game} />
     </main>
   );
 }
